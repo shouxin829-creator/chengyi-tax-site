@@ -5,8 +5,8 @@ import Logo from "./Logo";
 export default function Footer() {
   return (
     <footer className="px-3 pb-6 pt-10 sm:px-5">
-      <div className="glass-dark mx-auto max-w-6xl rounded-[32px] px-7 py-10 text-white/70 sm:px-10">
-        <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
+      <div className="glass-dark mx-auto max-w-6xl rounded-[28px] px-6 py-8 text-white/75 sm:rounded-[32px] sm:px-10 sm:py-10">
+        <div className="grid gap-7 md:grid-cols-[1.3fr_1fr_1fr] md:gap-10">
           <div>
             <Logo light />
             <p className="mt-5 max-w-sm text-sm leading-7">
@@ -14,7 +14,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <div>
+          <div className="hidden md:block">
             <p className="text-sm font-semibold text-white">服務項目</p>
             <ul className="mt-4 space-y-2.5 text-sm">
               {services.map((s) => (
@@ -52,7 +52,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-7 flex flex-col gap-3 border-t sm:mt-10 border-white/10 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {site.brand}</p>
           <nav className="flex flex-wrap gap-4">
             {navigation.map((n) => (

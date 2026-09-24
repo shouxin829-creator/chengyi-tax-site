@@ -49,15 +49,15 @@ export default function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-5 py-20">
+    <section id="contact" className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
       <SectionHeading
         eyebrow="CONTACT"
         title="預約初步諮詢"
         desc="留下您的聯絡方式與想了解的問題，我們會在一個工作天內與您聯繫。收費依營業規模與服務內容而定，歡迎洽詢。"
       />
 
-      <div className="mt-10 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-        <form onSubmit={handleSubmit} className="glass rounded-[32px] p-6 sm:p-9">
+      <div className="mt-7 grid gap-4 sm:mt-10 sm:gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+        <form onSubmit={handleSubmit} className="glass rounded-[28px] p-5 sm:rounded-[32px] sm:p-9">
           <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
@@ -88,7 +88,7 @@ export default function ContactSection() {
             <span className="mb-1.5 block text-sm font-semibold">補充說明</span>
             <textarea
               name="message"
-              rows="4"
+              rows="3"
               className={`${field} resize-none`}
               placeholder="例如：行業別、預計開業時間、目前遇到的問題⋯⋯"
             />
@@ -116,9 +116,9 @@ export default function ContactSection() {
           </div>
         </form>
 
-        <div className="flex flex-col gap-5">
-          <div className="glass rounded-[32px] p-6 sm:p-8">
-            <ul className="space-y-4">
+        <div className="flex flex-col gap-4 sm:gap-5">
+          <div className="glass rounded-[28px] p-5 sm:rounded-[32px] sm:p-8">
+            <ul className="space-y-3.5 sm:space-y-4">
               {contacts.map(({ icon: Icon, label, value, href, external }) => (
                 <li key={label} className="flex items-start gap-4">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/80 text-ink">
@@ -143,7 +143,16 @@ export default function ContactSection() {
             </ul>
           </div>
 
-          <div className="glass flex-1 overflow-hidden rounded-[32px] p-2">
+          {/* 手機只放按鈕，直接開手機的地圖 App；平板以上才嵌入地圖 */}
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-semibold sm:hidden"
+          >
+            <MapPin size={18} /> 用 Google 地圖導航
+          </a>
+          <div className="glass hidden flex-1 overflow-hidden rounded-[32px] p-2 sm:block">
             <iframe
               title="誠誼稅務記帳士事務所地圖"
               src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&z=16&output=embed`}

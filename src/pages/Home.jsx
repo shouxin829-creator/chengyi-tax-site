@@ -100,7 +100,7 @@ export default function Home() {
               width="954"
               height="941"
               fetchPriority="high"
-              className="aspect-[5/5] w-full rounded-[28px] object-cover sm:aspect-[4/3.6] lg:aspect-[5/5.2]"
+              className="aspect-[4/3] w-full rounded-[28px] object-cover sm:aspect-[4/3.6] lg:aspect-[5/5.2]"
             />
           </div>
           <div className="glass absolute -bottom-6 left-4 rounded-3xl px-5 py-4 sm:-left-6">
@@ -117,8 +117,8 @@ export default function Home() {
       </section>
 
       {/* 數據 */}
-      <section className="mx-auto max-w-6xl px-5 pt-12">
-        <div className="glass grid grid-cols-2 gap-y-6 rounded-[32px] px-4 py-7 md:grid-cols-4">
+      <section className="mx-auto max-w-6xl px-5 pt-10 sm:pt-12">
+        <div className="glass grid grid-cols-2 gap-y-5 rounded-[28px] px-3 py-6 sm:rounded-[32px] sm:py-7 md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="px-3 text-center">
               <p className="text-2xl font-bold tracking-tight sm:text-3xl">{s.value}</p>
@@ -129,25 +129,27 @@ export default function Home() {
       </section>
 
       {/* 服務項目 */}
-      <section className="mx-auto max-w-6xl px-5 py-20">
+      <section className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
         <SectionHeading
           eyebrow="SERVICES"
           title="從開業到每一次申報，都有人幫您顧好"
           desc="公司設立、記帳、營業稅、所得稅到工商變更，企業經營各階段的帳務與稅務，一個窗口處理。"
         />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {services.map(({ id, icon: Icon, title, short, page }) => (
             <Link
               key={id}
               to={page ?? `/services#${id}`}
-              className="glass group flex flex-col rounded-[28px] p-7 transition hover:-translate-y-1 hover:bg-white/70 sm:last:col-span-2 lg:last:col-span-3"
+              className="glass group flex items-start gap-4 rounded-3xl p-5 transition hover:-translate-y-1 hover:bg-white/70 sm:flex-col sm:gap-0 sm:rounded-[28px] sm:p-7 sm:last:col-span-2 lg:last:col-span-3"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#c9a25c] to-[#9a7434] text-white shadow-md">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#c9a25c] to-[#9a7434] text-white shadow-md sm:h-12 sm:w-12">
                 <Icon size={22} />
               </span>
-              <h3 className="mt-6 text-lg font-bold">{title}</h3>
-              <p className="mt-2 flex-1 text-base leading-7 text-ink-soft">{short}</p>
-              <span className="mt-5 inline-flex items-center gap-1 text-[15px] font-semibold text-ink">
+              <div className="flex min-w-0 flex-1 flex-col sm:w-full">
+                <h3 className="text-[17px] font-bold sm:mt-6 sm:text-lg">{title}</h3>
+                <p className="mt-1 flex-1 text-[15px] leading-7 text-ink-soft sm:mt-2 sm:text-base">{short}</p>
+              </div>
+              <span className="mt-5 hidden items-center gap-1 text-[15px] font-semibold text-ink sm:inline-flex">
                 了解內容
                 <ArrowRight size={15} className="transition group-hover:translate-x-1" />
               </span>
@@ -158,9 +160,9 @@ export default function Home() {
 
       {/* 為什麼選擇誠誼 */}
       <section className="mx-auto max-w-6xl px-5">
-        <div className="glass-dark relative overflow-hidden rounded-[36px] px-7 py-12 text-white sm:px-12 sm:py-16">
+        <div className="glass-dark relative overflow-hidden rounded-[32px] px-6 py-10 text-white sm:rounded-[36px] sm:px-12 sm:py-16">
           <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#7fa7d8]/20 blur-[90px]" />
-          <div className="relative grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="relative grid gap-8 sm:gap-12 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <p className="text-[13px] font-semibold tracking-[0.22em] text-gold-light">WHY CHENG YI</p>
               <h2 className="mt-3 text-3xl font-bold leading-snug tracking-tight sm:text-4xl">
@@ -181,7 +183,7 @@ export default function Home() {
 
             <div className="space-y-3">
               {experience.map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="flex gap-4 rounded-3xl bg-white/[0.07] p-5 ring-1 ring-white/10">
+                <div key={title} className="flex gap-3.5 rounded-3xl bg-white/[0.07] p-4 ring-1 ring-white/10 sm:gap-4 sm:p-5">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold-light/15 text-gold-light">
                     <Icon size={20} />
                   </span>
@@ -191,7 +193,7 @@ export default function Home() {
                   </div>
                 </div>
               ))}
-              <div className="flex gap-4 rounded-3xl bg-white/[0.07] p-5 ring-1 ring-white/10">
+              <div className="flex gap-3.5 rounded-3xl bg-white/[0.07] p-4 ring-1 ring-white/10 sm:gap-4 sm:p-5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold-light/15 text-gold-light">
                   <Handshake size={20} />
                 </span>
@@ -210,19 +212,19 @@ export default function Home() {
       <VideoSection />
 
       {/* 稅務行事曆 */}
-      <section className="mx-auto max-w-6xl px-5 pb-20">
+      <section className="mx-auto max-w-6xl px-5 pb-14 sm:pb-20">
         <SectionHeading
           eyebrow="TAX CALENDAR"
           title="重要申報期限，我們替您記著"
           desc="錯過期限就可能被加徵滯報金或怠報金。委託後，每個期限前都會主動提醒您備妥資料。"
         />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-4">
           {calendar.map((c) => (
-            <div key={c.title} className="glass rounded-[28px] p-6">
+            <div key={c.title} className="glass rounded-3xl p-4 sm:rounded-[28px] sm:p-6">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-sage/10 px-3 py-1 text-xs font-semibold text-sage">
-                <CalendarClock size={13} /> {c.month}
+                <CalendarClock size={13} className="hidden sm:block" /> {c.month}
               </span>
-              <p className="mt-4 text-lg font-bold">{c.title}</p>
+              <p className="mt-3 text-base font-bold sm:mt-4 sm:text-lg">{c.title}</p>
               <p className="mt-1.5 text-[15px] leading-7 text-ink-soft">{c.desc}</p>
             </div>
           ))}
@@ -232,11 +234,11 @@ export default function Home() {
       {/* 服務流程 */}
       <section className="mx-auto max-w-6xl px-5">
         <SectionHeading eyebrow="PROCESS" title="委託流程" center />
-        <ol className="mt-10 grid gap-4 md:grid-cols-4">
+        <ol className="mt-7 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 md:grid-cols-4">
           {steps.map((s) => (
-            <li key={s.no} className="glass rounded-[28px] p-6">
+            <li key={s.no} className="glass rounded-3xl p-4 sm:rounded-[28px] sm:p-6">
               <p className="text-sm font-bold text-ink-soft">{s.no}</p>
-              <p className="mt-3 text-lg font-bold">{s.title}</p>
+              <p className="mt-2 text-base font-bold sm:mt-3 sm:text-lg">{s.title}</p>
               <p className="mt-1.5 text-[15px] leading-7 text-ink-soft">{s.desc}</p>
             </li>
           ))}
@@ -244,16 +246,16 @@ export default function Home() {
       </section>
 
       {/* 常見問題預覽 */}
-      <section className="mx-auto max-w-6xl px-5 pt-20">
+      <section className="mx-auto max-w-6xl px-5 pt-14 sm:pt-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading eyebrow="FAQ" title="常見問題" />
           <Link to="/faq" className="inline-flex items-center gap-1 font-semibold text-ink">
             看全部問題 <ArrowRight size={16} />
           </Link>
         </div>
-        <div className="mt-8 space-y-3">
+        <div className="mt-6 space-y-3 sm:mt-8">
           {faqs.slice(0, 3).map((f) => (
-            <details key={f.q} className="glass group rounded-3xl px-6 py-5">
+            <details key={f.q} className="glass group rounded-3xl px-5 py-4 sm:px-6 sm:py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
                 {f.q}
                 <span className="text-xl text-ink-soft transition group-open:rotate-45">+</span>

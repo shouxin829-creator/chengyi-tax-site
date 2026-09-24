@@ -6,7 +6,7 @@ export function SectionHeading({ eyebrow, title, desc, center = false }) {
         <p className="text-[13px] font-semibold tracking-[0.22em] text-gold">{eyebrow}</p>
       )}
       <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
-      {desc && <p className="mt-4 text-base leading-8 text-ink-soft sm:text-lg">{desc}</p>}
+      {desc && <p className="mt-3 text-base leading-7 sm:mt-4 sm:leading-8 text-ink-soft sm:text-lg">{desc}</p>}
     </div>
   );
 }

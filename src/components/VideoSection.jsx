@@ -8,7 +8,7 @@ function VideoCard({ id, title, tag }) {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <article className="glass w-[64vw] max-w-[260px] shrink-0 snap-start rounded-[28px] p-2 sm:w-auto sm:max-w-none">
+    <article className="glass w-[52vw] max-w-[230px] shrink-0 snap-start rounded-[28px] p-2 sm:w-auto sm:max-w-none">
       <div className="relative aspect-[9/16] overflow-hidden rounded-[22px] bg-ink/10">
         {playing ? (
           <iframe
@@ -50,7 +50,7 @@ function VideoCard({ id, title, tag }) {
 
 export default function VideoSection() {
   return (
-    <section id="videos" className="mx-auto max-w-6xl px-5 py-20">
+    <section id="videos" className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <SectionHeading
           eyebrow="YOUTUBE"
@@ -68,13 +68,13 @@ export default function VideoSection() {
       </div>
 
       {/* 手機左右滑動，桌機 4 欄 */}
-      <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 md:grid-cols-3 lg:grid-cols-4">
+      <div className="-mx-5 mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 md:grid-cols-3 lg:grid-cols-4">
         {videos.map((v) => (
           <VideoCard key={v.id} {...v} />
         ))}
       </div>
 
-      <div className="mt-8 flex justify-center">
+      <div className="mt-6 flex justify-center sm:mt-8">
         <a
           href={site.youtubeUrl}
           target="_blank"
