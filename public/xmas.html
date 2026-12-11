@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>誠誼稅務 聖誕快樂</title>
+<meta name="claude:search" content="A Christmas greeting page from a tax and bookkeeping office: a spinning 3D Christmas tree drawn entirely with ASCII characters on a dark night screen, with twinkling ornaments, a gold star and falling snow. Tap it and the characters collapse into a scannable QR code built from text blocks; type any link or greeting for the code and copy the ASCII art. Also known as a terminal Christmas card or QR code greeting.">
+<meta name="description" content="誠誼稅務記帳士事務所祝您聖誕快樂。點一下聖誕樹，掃描二維碼加入 LINE 官方帳號，免費諮詢記帳、報稅與公司設立。">
+<meta property="og:title" content="誠誼稅務 祝您聖誕快樂">
+<meta property="og:description" content="點一下聖誕樹，變出 QR 碼，掃碼加 LINE 免費諮詢。">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a hushed, festive night card
+   IDEA a phosphor terminal greeting card: the tree is typed out of characters, and the same characters re-form as a QR code
+   PICTURE one large screen: a spinning ASCII pine that collapses into a scannable code on tap
+   COLOUR pine night ground, phosphor greens, gold star, berry red and ice blue ornaments
+   TYPE Noto Sans TC 900 for the title, IBM Plex Mono for the characters and labels
+   LAYOUT laptop: title row, wide screen, control bar beneath; phone: title, screen, controls stacked */
+:root{color-scheme:dark;--bg:#06140f;--panel:#0b1f17;--line:#1f3d30;--ink:#eaf3ec;--mute:#a3bcad;--gold:#ffcf5a;--red:#ff5a5f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,40px) max(16px,4vw) 36px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 28px;margin-bottom:16px}
+h1{font-size:clamp(28px,4.6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:900;text-wrap:balance}
+h1 span{color:var(--gold)}
+header p{margin:0;color:var(--mute);max-width:30em}
+.screen{position:relative;border:1px solid var(--line);border-radius:20px;background:radial-gradient(120% 85% at 50% 0%,#11301f 0%,#08170f 55%,var(--bg) 100%);overflow:hidden;height:clamp(440px,70vh,720px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.screen:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hint{position:absolute;left:16px;bottom:12px;font:500 13px "IBM Plex Mono",monospace;color:var(--mute);pointer-events:none}
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:16px}
+.row2{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:14px;color:var(--mute);font-size:15px}
+button{font:700 16px "Noto Sans TC",sans-serif;height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
+button:hover{border-color:#3a6b55}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.main{background:var(--gold);border-color:var(--gold);color:#1d1503;min-width:9.5em}
+button.main:hover{background:#ffdb80}
+label.field{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input[type=text]{height:48px;font:500 16px "IBM Plex Mono","Noto Sans TC",monospace;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#07180f;color:var(--ink);width:100%}
+.chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.speed{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+input[type=range]{accent-color:var(--gold);width:140px}
+#status{color:var(--ink);margin-left:auto}
+.sign{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.sign strong{color:var(--ink);font-size:17px}
+.sign a{color:var(--gold);text-decoration:none;font-weight:700;margin-left:auto;min-height:44px;display:inline-flex;align-items:center}
+.sign a:hover{text-decoration:underline}
+@media(max-width:640px){.sign a{margin-left:0}}
+@media(max-width:640px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar .field{grid-column:1/-1;order:-1}#status{margin-left:0;width:100%}.screen{height:clamp(420px,62vh,560px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>誠誼稅務 祝您<span>聖誕快樂</span></h1>
+    <p>點一下聖誕樹，它會變成 QR 碼。用手機掃描，就能加入誠誼稅務 LINE，記帳、報稅、公司設立免費諮詢。</p>
+  </header>
+
+  <div class="screen" id="screen" tabindex="0" role="button" aria-label="點擊切換聖誕樹與二維碼">
+    <canvas id="cv"></canvas>
+    <div class="hint" id="hint">點畫面切換 ▸ 二維碼</div>
+  </div>
+
+  <div class="bar">
+    <button class="main" id="morphBtn" type="button">變成二維碼</button>
+    <label class="field">QR 碼內容（預設為誠誼稅務 LINE 加好友連結，可自行更換）
+      <input type="text" id="qrText" maxlength="300" value="https://line.me/R/ti/p/@287sxlww" autocomplete="off" spellcheck="false">
+    </label>
+    <button id="copyBtn" type="button">複製 ASCII</button>
+  </div>
+
+  <div class="row2">
+    <label class="chk"><input type="checkbox" id="autoCycle" checked> 自動輪播</label>
+    <label class="speed">旋轉速度 <input type="range" id="spin" min="0" max="2" step="0.05" value="0.7"></label>
+    <span id="status" aria-live="polite">聖誕樹旋轉中</span>
+  </div>
+
+  <footer class="sign"><strong>誠誼稅務記帳士事務所</strong><span>台中市西屯區大墩20街99號5樓</span><span>電話 0965-453-515</span><span>LINE @287sxlww</span><a href="/">前往事務所網站 →</a></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const screen = document.getElementById('screen');
+const morphBtn = document.getElementById('morphBtn');
+const qrText = document.getElementById('qrText');
+const copyBtn = document.getElementById('copyBtn');
+const autoCycle = document.getElementById('autoCycle');
+const spin = document.getElementById('spin');
+const statusEl = document.getElementById('status');
+const hint = document.getElementById('hint');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const RAMP = '.,:;+*oxX#%@';
+const INK = [11, 31, 22];
+const ORN = [[255, 90, 95], [255, 207, 90], [140, 210, 255], [255, 150, 205]];
+let seed = 20261225;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const mix = (c1, c2, t) => `rgb(${c1[0] + (c2[0] - c1[0]) * t | 0},${c1[1] + (c2[1] - c1[1]) * t | 0},${c1[2] + (c2[2] - c1[2]) * t | 0})`;
+
+// 樹的外形：5 層，每層下緣較寬
+const radiusAt = h => (1 - h) * 0.95 * (1 - 0.3 * ((h * 5) % 1)) + 0.04;
+
+const P = [];
+function add(kind, x, y, z, extra) { P.push(Object.assign({ kind, x, y, z, q: -1, dl: rnd() * 0.4, ph: rnd() * 6.28 }, extra)); }
+for (let i = 0; i < 2300; i++) {
+  const h = 1 - Math.sqrt(rnd());
+  const r = radiusAt(h) * (0.72 + 0.28 * Math.sqrt(rnd()));
+  const a = rnd() * 6.283;
+  add('leaf', r * Math.cos(a), -1 + h * 2, r * Math.sin(a));
+}
+for (let i = 0; i < 160; i++) {
+  const t = i / 160, h = t * 0.9, a = t * 6.283 * 5.5;
+  const r = radiusAt(h) + 0.03;
+  add('gar', r * Math.cos(a), -1 + h * 2, r * Math.sin(a));
+}
+for (let i = 0; i < 80; i++) {
+  const h = rnd() * 0.85, a = rnd() * 6.283, r = radiusAt(h) * 1.03;
+  add('orn', r * Math.cos(a), -1 + h * 2, r * Math.sin(a), { c: ORN[i % ORN.length] });
+}
+for (let i = 0; i < 70; i++) {
+  const r = 0.11 * Math.sqrt(rnd()), a = rnd() * 6.283;
+  add('trunk', r * Math.cos(a), -1 - rnd() * 0.28, r * Math.sin(a));
+}
+
+// 二維碼
+let qr = null;
+function buildQR() {
+  const text = qrText.value.trim() || 'Merry Christmas';
+  if (!window.qrcode) { qr = null; setStatus('二維碼元件載入失敗，只能顯示聖誕樹'); return; }
+  try {
+    if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+    const q = qrcode(0, 'M');
+    q.addData(text, 'Byte');
+    q.make();
+    const m = q.getModuleCount(), dark = [];
+    for (let r = 0; r < m; r++) for (let c = 0; c < m; c++) if (q.isDark(r, c)) dark.push([r, c]);
+    qr = { m, dark, isDark: (r, c) => q.isDark(r, c) };
+    assign();
+  } catch (e) {
+    qr = null;
+    setStatus('內容太長，請縮短一點');
+  }
+}
+// 樹頂的字元流到二維碼上方，樹底流到下方
+function assign() {
+  const pool = P.filter(p => p.kind !== 'trunk').sort((a, b) => b.y - a.y);
+  P.forEach(p => { p.q = -1; });
+  const D = qr.dark.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const n = Math.min(pool.length, D.length);
+  for (let i = 0; i < n; i++) {
+    const p = pool[Math.floor(i * pool.length / n)];
+    p.q = Math.floor(i * D.length / n);
+  }
+  qr.sorted = D;
+}
+
+// 畫布與字元格
+let W = 0, H = 0, dpr = 1, cw = 8, chh = 14, cols = 0, rows = 0, fontPx = 13;
+let zb, cc, cl, touched = [];
+const snow = [];
+function resize() {
+  const r = screen.getBoundingClientRect();
+  W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cw = clamp(W / 86, 6, 11); fontPx = cw / 0.6; chh = fontPx * 1.02;
+  cols = Math.ceil(W / cw); rows = Math.ceil(H / chh);
+  zb = new Float32Array(cols * rows).fill(-1);
+  cc = new Array(cols * rows); cl = new Array(cols * rows);
+  snow.length = 0;
+  for (let i = 0; i < Math.round(W * H / 9000); i++) snow.push({ x: rnd() * W, y: rnd() * H, v: 12 + rnd() * 30, ch: rnd() < .7 ? '.' : '*' });
+  if (reduce) draw(0);
+}
+const ro = new ResizeObserver(resize);
+ro.observe(screen);
+
+// 狀態
+let ang = 0.6, tm = 0, target = 0, clock = 0, phase = 0, last = 0;
+const TILT = 0.22, CAM = 4.2;
+function setStatus(t) { statusEl.textContent = t; }
+function setTarget(t, fromUser) {
+  if (t === 1 && !qr) { setStatus('目前沒有可用的二維碼'); return; }
+  target = t; phase = 0;
+  if (fromUser && autoCycle.checked) autoCycle.checked = false;
+  morphBtn.textContent = t ? '變回聖誕樹' : '變成二維碼';
+  hint.textContent = t ? '點畫面切換 ▸ 聖誕樹' : '點畫面切換 ▸ 二維碼';
+  setStatus(t ? '二維碼成形中，完成後即可掃描' : '聖誕樹旋轉中');
+  if (reduce) { tm = t; draw(0); if (t) setStatus('二維碼已完成，可以掃描'); }
+}
+
+function qrGeom() {
+  const m = qr.m, msz = Math.max(3, Math.floor(Math.min(W, H) * 0.78 / (m + 8)));
+  const size = msz * m;
+  return { m, msz, ox: Math.round((W - size) / 2), oy: Math.round((H - size) / 2) };
+}
+
+function draw(t) {
+  ctx.clearRect(0, 0, W, H);
+  const eg = ease(tm);
+  const pa = qr ? smooth(0.3, 0.75, eg) : 0;
+  const qa = qr ? smooth(0.86, 1, tm) : 0;
+  const g = qr ? qrGeom() : null;
+
+  // 雪
+  ctx.font = `500 ${fontPx}px "IBM Plex Mono", monospace`;
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = `rgba(225,240,232,${0.45 * (1 - pa)})`;
+  if (pa < 1) for (const s of snow) ctx.fillText(s.ch, s.x, s.y);
+
+  // 二維碼底板
+  if (g && pa > 0) {
+    const pad = g.msz * 4;
+    ctx.globalAlpha = pa;
+    ctx.fillStyle = '#f2f7f1';
+    ctx.beginPath();
+    ctx.roundRect(g.ox - pad, g.oy - pad, g.msz * g.m + pad * 2, g.msz * g.m + pad * 2, g.msz * 1.5);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  // 投影到字元格
+  for (const i of touched) zb[i] = -1;
+  touched = [];
+  const S = Math.min(H * 0.33, W * 0.42), cx = W / 2, cy = H * 0.5 - S * 0.04;
+  const ca = Math.cos(ang), sa = Math.sin(ang), ct = Math.cos(TILT), st = Math.sin(TILT);
+  for (const p of P) {
+    const x1 = p.x * ca + p.z * sa, z1 = -p.x * sa + p.z * ca;
+    const y2 = p.y * ct - z1 * st, z2 = p.y * st + z1 * ct;
+    const k = CAM / (CAM - z2);
+    let sx = cx + x1 * k * S, sy = cy - y2 * k * S;
+    let depth = clamp((z2 + 1) / 2, 0, 1);
+    const ep = ease(clamp(tm * 1.4 - p.dl, 0, 1));
+    if (g && ep > 0) {
+      if (p.q >= 0) {
+        const d = qr.sorted[p.q];
+        const tx = g.ox + (d[1] + 0.5) * g.msz, ty = g.oy + (d[0] + 0.5) * g.msz;
+        sx += (tx - sx) * ep; sy += (ty - sy) * ep;
+        depth += (1 - depth) * ep;
+      } else {
+        sy += ep * ep * H * 1.1;
+        if (ep > 0.7) continue;
+      }
+    }
+    const c = Math.floor(sx / cw), r = Math.floor((sy - chh / 2) / chh);
+    if (c < 0 || r < 0 || c >= cols || r >= rows) continue;
+    const idx = r * cols + c;
+    const bonus = p.kind === 'orn' ? 0.3 : p.kind === 'gar' ? 0.15 : 0;
+    if (depth + bonus <= zb[idx]) continue;
+    if (zb[idx] < 0) touched.push(idx);
+    zb[idx] = depth + bonus;
+    let ch, col;
+    const toInk = smooth(0.35, 0.9, ep);
+    if (p.kind === 'leaf') {
+      ch = RAMP[2 + Math.floor(depth * (RAMP.length - 3))];
+      col = mix([30 + 70 * depth, 110 + 145 * depth, 60 + 80 * depth], INK, toInk);
+    } else if (p.kind === 'gar') {
+      ch = depth > .5 ? '~' : '-';
+      col = mix([255, 214, 110], INK, toInk);
+    } else if (p.kind === 'orn') {
+      const tw = 0.5 + 0.5 * Math.sin(t * 3.2 + p.ph);
+      ch = tw > .5 ? '@' : 'o';
+      col = mix(p.c.map(v => v * (0.6 + 0.4 * tw)), INK, toInk);
+    } else {
+      ch = '#'; col = 'rgb(150,98,52)';
+    }
+    if (ep > 0.92 && p.q >= 0) ch = '#';
+    cc[idx] = ch; cl[idx] = col;
+  }
+  ctx.globalAlpha = 1 - qa * 0.85;
+  for (const i of touched) {
+    ctx.fillStyle = cl[i];
+    ctx.fillText(cc[i], (i % cols) * cw, Math.floor(i / cols) * chh);
+  }
+  ctx.globalAlpha = 1;
+
+  // 清晰的二維碼模組
+  if (g && qa > 0) {
+    ctx.globalAlpha = qa;
+    ctx.fillStyle = 'rgb(11,31,22)';
+    for (const d of qr.dark) ctx.fillRect(g.ox + d[1] * g.msz, g.oy + d[0] * g.msz, g.msz, g.msz);
+    ctx.globalAlpha = 1;
+  }
+
+  // 星星
+  const sAlpha = 1 - eg;
+  if (sAlpha > 0.02) {
+    const k = CAM / (CAM - 1.12 * st);
+    const sx = cx, sy = cy - (1.12 * ct) * k * S;
+    const sz = fontPx * 2.6;
+    ctx.globalAlpha = sAlpha;
+    ctx.font = `700 ${sz}px "IBM Plex Mono", monospace`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(255,207,90,.25)';
+    ctx.fillText('✦', sx, sy + 1);
+    ctx.fillStyle = '#ffcf5a';
+    ctx.fillText('★', sx, sy);
+    ctx.textAlign = 'start'; ctx.textBaseline = 'top';
+    ctx.globalAlpha = 1;
+  }
+}
+
+function frame(now) {
+  const dt = Math.min(0.05, (now - (last || now)) / 1000);
+  last = now; clock += dt; phase += dt;
+  ang += dt * parseFloat(spin.value) * (1 - ease(tm));
+  const prev = tm;
+  tm = clamp(tm + (target ? 1 : -1) * dt / 1.8, 0, 1);
+  if (prev < 1 && tm === 1) setStatus('二維碼已完成，可以掃描');
+  for (const s of snow) { s.y += s.v * dt; if (s.y > H) { s.y = -chh; s.x = rnd() * W; } }
+  if (autoCycle.checked && qr) {
+    if (target === 0 && phase > 7) setTarget(1, false);
+    else if (target === 1 && phase > 8) setTarget(0, false);
+  }
+  draw(clock);
+  requestAnimationFrame(frame);
+}
+
+// 複製 ASCII：二維碼狀態複製方塊字，樹的狀態複製目前畫面
+function asciiText() {
+  if (target === 1 && qr) {
+    const q = 2, lines = [];
+    for (let r = -q; r < qr.m + q; r++) {
+      let line = '';
+      for (let c = -q; c < qr.m + q; c++) line += (r >= 0 && c >= 0 && r < qr.m && c < qr.m && qr.isDark(r, c)) ? '██' : '  ';
+      lines.push(line);
+    }
+    return lines.join('\n');
+  }
+  const out = [];
+  for (let r = 0; r < rows; r++) {
+    let line = '';
+    for (let c = 0; c < cols; c++) { const i = r * cols + c; line += zb[i] >= 0 ? cc[i] : ' '; }
+    out.push(line.replace(/\s+$/, ''));
+  }
+  while (out.length && !out[0]) out.shift();
+  while (out.length && !out[out.length - 1]) out.pop();
+  const indent = Math.min(...out.filter(Boolean).map(l => l.match(/^ */)[0].length));
+  return out.map(l => l.slice(indent)).join('\n');
+}
+
+screen.addEventListener('click', () => setTarget(target ? 0 : 1, true));
+screen.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setTarget(target ? 0 : 1, true); } });
+morphBtn.addEventListener('click', () => setTarget(target ? 0 : 1, true));
+let qTimer = 0;
+qrText.addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(() => { buildQR(); if (reduce) draw(0); if (qr) setStatus(target ? '二維碼已更新，可以掃描' : '二維碼內容已更新'); }, 250); });
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(asciiText()); setStatus(target ? '已複製二維碼文字版' : '已複製聖誕樹文字版'); }
+  catch (e) { setStatus('這個環境不允許複製'); }
+});
+spin.addEventListener('input', () => { if (reduce) draw(0); });
+
+buildQR();
+resize();
+if (reduce) { autoCycle.checked = false; draw(0); }
+else requestAnimationFrame(frame);
+if (document.fonts) document.fonts.ready.then(() => { if (reduce) draw(0); });
+}
+</script>
+</body>
+</html>
