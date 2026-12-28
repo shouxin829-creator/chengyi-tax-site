@@ -44,6 +44,7 @@ export const videos = [
 export const navigation = [
   { label: "首頁", to: "/" },
   { label: "服務項目", to: "/services" },
+  { label: "借址登記", to: "/registered-address" },
   { label: "關於我們", to: "/about" },
   { label: "常見問題", to: "/faq" },
 ];
