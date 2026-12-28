@@ -13,10 +13,14 @@ export function SectionHeading({ eyebrow, title, desc, center = false }) {
 
 export function PageHero({ eyebrow, title, desc }) {
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-6 pt-14 sm:pt-20">
+    <section className="mx-auto max-w-6xl px-5 pb-5 pt-8 sm:pb-6 sm:pt-16">
       <p className="text-[13px] font-semibold tracking-[0.22em] text-gold">{eyebrow}</p>
-      <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
-      {desc && <p className="mt-5 max-w-2xl text-lg leading-8 text-ink-soft">{desc}</p>}
+      <h1 className="mt-2 text-[34px] font-bold leading-tight tracking-tight sm:mt-4 sm:text-5xl">{title}</h1>
+      {desc && (
+        <p className="mt-3 max-w-3xl text-pretty text-base leading-7 text-ink-soft sm:mt-5 sm:text-lg sm:leading-8">
+          {desc}
+        </p>
+      )}
     </section>
   );
 }

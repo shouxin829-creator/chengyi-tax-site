@@ -53,6 +53,7 @@ export const navigation = [
 export const services = [
   {
     id: "company-setup",
+    label: "設立登記",
     icon: Building2,
     title: "公司／行號設立登記",
     short: "從名稱預查、組織型態到稅籍登記，一次辦好開業手續。",
@@ -67,6 +68,7 @@ export const services = [
   },
   {
     id: "registered-address",
+    label: "借址登記",
     icon: MapPin,
     title: "公司借址登記",
     short: "還不想租辦公室，也能有台中商辦地址登記公司，年繳含稅、免押金。",
@@ -84,6 +86,7 @@ export const services = [
   },
   {
     id: "bookkeeping",
+    label: "記帳報稅",
     icon: BookOpenCheck,
     title: "每月記帳、營業稅申報",
     short: "憑證整理、帳冊登錄，每兩個月準時完成營業稅申報。",
@@ -98,6 +101,7 @@ export const services = [
   },
   {
     id: "corporate-tax",
+    label: "營所稅",
     icon: FileSpreadsheet,
     title: "營利事業所得稅結算申報",
     short: "年度結算、帳務調整與申報方式評估，合法節稅不踩線。",
@@ -112,6 +116,7 @@ export const services = [
   },
   {
     id: "personal-tax",
+    label: "綜所稅",
     icon: UserRound,
     title: "個人綜合所得稅申報",
     short: "所得與扣除額完整試算，找出最適合的申報方式。",
@@ -126,6 +131,7 @@ export const services = [
   },
   {
     id: "withholding",
+    label: "扣繳健保",
     icon: Receipt,
     title: "扣繳申報、二代健保",
     short: "薪資、租金、勞務報酬扣繳與補充保費，一項不漏。",
@@ -140,6 +146,7 @@ export const services = [
   },
   {
     id: "changes",
+    label: "變更解散",
     icon: RefreshCw,
     title: "工商變更、解散登記",
     short: "搬家、增資、換負責人到結束營業，流程我們都熟。",

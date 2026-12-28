@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
-import { services } from "../config/site";
+import { ArrowRight, Check, MessageCircle } from "lucide-react";
+import { services, site } from "../config/site";
 import { PageHero } from "../components/Section";
 import { usePageMeta } from "../hooks/usePageMeta";
+
+const tile =
+  "flex min-w-0 flex-col items-center gap-2 rounded-2xl px-1 py-3 whitespace-nowrap text-center text-[13px] font-semibold min-[360px]:text-[15px] transition hover:bg-white sm:py-4 sm:text-base";
 
 export default function Services() {
   usePageMeta({
@@ -16,55 +19,68 @@ export default function Services() {
       <PageHero
         eyebrow="SERVICES"
         title="服務項目"
-        desc="企業經營各階段的帳務與稅務需求，都可以交給我們。收費依營業規模與服務內容評估，歡迎洽詢。"
+        desc="從開業到每年申報，帳務與稅務都能交給我們。收費依營業規模評估，歡迎洽詢。"
       />
 
+      {/* 7 項服務＋幫我選＝8 格：手機 4×2、電腦一排 */}
       <nav aria-label="服務項目快速連結" className="mx-auto max-w-6xl px-5">
-        <div className="flex flex-wrap gap-2">
-          {services.map((s) => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              className="glass rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-white/80"
-            >
-              {s.title}
+        <div className="glass grid grid-cols-4 gap-y-1 rounded-[28px] p-2 sm:p-3 lg:grid-cols-8">
+          {services.map(({ id, icon: Icon, label }) => (
+            <a key={id} href={`#${id}`} className={tile}>
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#c9a25c] to-[#9a7434] text-white shadow-sm sm:h-12 sm:w-12">
+                <Icon size={21} />
+              </span>
+              {label}
             </a>
           ))}
+          <a href={site.lineUrl} target="_blank" rel="noopener noreferrer" className={tile}>
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink text-white shadow-sm sm:h-12 sm:w-12">
+              <MessageCircle size={21} />
+            </span>
+            幫我選
+          </a>
         </div>
       </nav>
 
-      <div className="mx-auto max-w-6xl space-y-5 px-5 py-12">
-        {services.map(({ id, icon: Icon, title, desc, items, page, pageLabel }, i) => (
+      <div className="mx-auto max-w-6xl space-y-4 px-5 pb-12 pt-5 sm:space-y-5 sm:pt-8">
+        {services.map(({ id, icon: Icon, title, desc, items, page, pageLabel }) => (
           <section
             key={id}
             id={id}
-            className="glass grid gap-8 rounded-[32px] p-7 sm:p-10 lg:grid-cols-[1fr_1fr]"
+            className="glass grid gap-5 rounded-[28px] p-6 sm:rounded-[32px] sm:p-10 lg:grid-cols-2 lg:gap-14"
           >
-            <div>
+            <div className="flex flex-col items-start">
               <div className="flex items-center gap-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#c9a25c] to-[#9a7434] text-white shadow-md">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#c9a25c] to-[#9a7434] text-white shadow-md">
                   <Icon size={22} />
                 </span>
-                <span className="text-sm font-bold text-ink-soft">0{i + 1}</span>
+                <h2 className="text-[22px] font-bold leading-snug tracking-tight sm:text-[28px]">{title}</h2>
               </div>
-              <h2 className="mt-6 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
-              <p className="mt-4 leading-8 text-ink-soft">{desc}</p>
+              <p className="mt-4 leading-7 text-ink-soft sm:mt-5 sm:leading-8">{desc}</p>
               <Link
                 to={page ?? "/#contact"}
-                className="mt-6 inline-flex items-center gap-1.5 font-semibold text-ink underline-offset-4 hover:underline"
+                className="mt-6 hidden items-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-white transition hover:bg-[#183a5e] lg:inline-flex"
               >
-                {pageLabel ?? "諮詢這項服務"} <ArrowRight size={15} />
+                {pageLabel ?? "諮詢這項服務"} <ArrowRight size={16} />
               </Link>
             </div>
 
-            <ul className="space-y-3 self-center">
+            <ul className="divide-y divide-ink/10 self-center">
               {items.map((item) => (
-                <li key={item} className="flex items-start gap-3 rounded-2xl bg-white/60 px-4 py-3.5">
-                  <Check size={18} className="mt-0.5 shrink-0 text-sage" />
-                  <span className="font-medium">{item}</span>
+                <li key={item} className="flex items-start gap-3 py-2.5 sm:py-3">
+                  <Check size={18} className="mt-1 shrink-0 text-sage" />
+                  <span className="font-medium leading-7">{item}</span>
                 </li>
               ))}
             </ul>
+
+            {/* 手機把按鈕放在清單後面，看完再諮詢 */}
+            <Link
+              to={page ?? "/#contact"}
+              className="flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 font-semibold text-white lg:hidden"
+            >
+              {pageLabel ?? "諮詢這項服務"} <ArrowRight size={16} />
+            </Link>
           </section>
         ))}
       </div>
