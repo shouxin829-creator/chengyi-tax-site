@@ -8,7 +8,7 @@ export default function Services() {
   usePageMeta({
     title: "服務項目｜公司設立・記帳報稅・營所稅・綜所稅｜誠誼稅務記帳士事務所",
     description:
-      "台中西屯誠誼稅務記帳士事務所服務項目：公司行號設立登記、每月記帳與營業稅申報、營利事業所得稅結算、個人綜合所得稅、扣繳與二代健保、工商變更與解散登記。",
+      "台中西屯誠誼稅務記帳士事務所服務項目：公司行號設立登記、公司借址登記、每月記帳與營業稅申報、營利事業所得稅結算、個人綜合所得稅、扣繳與二代健保、工商變更與解散登記。",
   });
 
   return (
@@ -34,7 +34,7 @@ export default function Services() {
       </nav>
 
       <div className="mx-auto max-w-6xl space-y-5 px-5 py-12">
-        {services.map(({ id, icon: Icon, title, desc, items }, i) => (
+        {services.map(({ id, icon: Icon, title, desc, items, page, pageLabel }, i) => (
           <section
             key={id}
             id={id}
@@ -50,10 +50,10 @@ export default function Services() {
               <h2 className="mt-6 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
               <p className="mt-4 leading-8 text-ink-soft">{desc}</p>
               <Link
-                to="/#contact"
+                to={page ?? "/#contact"}
                 className="mt-6 inline-flex items-center gap-1.5 font-semibold text-ink underline-offset-4 hover:underline"
               >
-                諮詢這項服務 <ArrowRight size={15} />
+                {pageLabel ?? "諮詢這項服務"} <ArrowRight size={15} />
               </Link>
             </div>
 

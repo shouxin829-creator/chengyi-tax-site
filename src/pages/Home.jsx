@@ -136,11 +136,11 @@ export default function Home() {
           desc="公司設立、記帳、營業稅、所得稅到工商變更，企業經營各階段的帳務與稅務，一個窗口處理。"
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map(({ id, icon: Icon, title, short }) => (
+          {services.map(({ id, icon: Icon, title, short, page }) => (
             <Link
               key={id}
-              to={`/services#${id}`}
-              className="glass group flex flex-col rounded-[28px] p-7 transition hover:-translate-y-1 hover:bg-white/70"
+              to={page ?? `/services#${id}`}
+              className="glass group flex flex-col rounded-[28px] p-7 transition hover:-translate-y-1 hover:bg-white/70 sm:last:col-span-2 lg:last:col-span-3"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#c9a25c] to-[#9a7434] text-white shadow-md">
                 <Icon size={22} />

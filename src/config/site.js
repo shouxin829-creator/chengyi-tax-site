@@ -2,6 +2,7 @@ import {
   BookOpenCheck,
   Building2,
   FileSpreadsheet,
+  MapPin,
   Receipt,
   RefreshCw,
   UserRound,
@@ -63,6 +64,23 @@ export const services = [
       "稅籍登記、統一發票申購",
       "開業後帳務與報稅流程說明",
     ],
+  },
+  {
+    id: "registered-address",
+    icon: MapPin,
+    title: "公司借址登記",
+    short: "還不想租辦公室，也能有台中商辦地址登記公司，年繳含稅、免押金。",
+    desc: "開公司需要登記地址，但不一定要先租辦公室。我們依您的行業與想要的區域，協助選擇合適的商務中心地址，並接著辦理公司設立與記帳報稅。",
+    items: [
+      "台中西區、北區、北屯、七期商辦方案",
+      "年繳含稅、免收押金",
+      "信件當天通知、月底免費寄回",
+      "代接政府機關與銀行照會電話",
+      "可一併辦理公司設立與記帳",
+    ],
+    // 有獨立介紹頁的服務，首頁卡片和按鈕會連到這裡
+    page: "/registered-address",
+    pageLabel: "看方案與價格",
   },
   {
     id: "bookkeeping",
