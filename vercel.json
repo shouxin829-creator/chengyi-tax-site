@@ -1,3 +1,11 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "chengyi-tax.vercel.app" }],
+      "destination": "https://chengyitax.com/:path*",
+      "permanent": true
+    }
+  ]
 }
