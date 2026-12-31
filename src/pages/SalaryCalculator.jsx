@@ -208,7 +208,8 @@ export default function SalaryCalculator() {
                     ["勞保費（含就保）", result.employer.labor],
                     ["健保費", result.employer.health],
                     ["勞退 6%", result.employer.pension],
-                    ["職災保險＋墊償基金（估）", result.employer.other],
+                    ["職災保險（估）", result.employer.occupational],
+                    ["工資墊償基金", result.employer.wageFund],
                   ]}
                   total={result.employer.total}
                   totalLabel="公司負擔合計"

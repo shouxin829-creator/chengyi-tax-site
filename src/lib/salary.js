@@ -56,11 +56,10 @@ export function calculateSalary({ salary, healthDependents = 0, pensionPercent =
     labor: laborPremium(salary, 70),
     health: healthEmployer(salary),
     pension: share(pensionGrade * rates.pension, 1e5),
-    other:
-      share(gradeFor(occupationalGrades, salary) * rates.occupational, 1e5) +
-      share(gradeFor(laborGrades, salary) * rates.wageFund, 1e5),
+    occupational: share(gradeFor(occupationalGrades, salary) * rates.occupational, 1e5),
+    wageFund: share(gradeFor(laborGrades, salary) * rates.wageFund, 1e5),
   };
-  employer.total = employer.labor + employer.health + employer.pension + employer.other;
+  employer.total = employer.labor + employer.health + employer.pension + employer.occupational + employer.wageFund;
 
   return { salary, employee, employer, net: salary - employee.total, cost: salary + employer.total };
 }
