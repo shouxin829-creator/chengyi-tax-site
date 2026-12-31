@@ -9,7 +9,7 @@ const { render, SITE_URL } = await import(
 );
 
 // 新增頁面時，App.jsx 加路由之後也要加在這裡
-const routes = ["/", "/services", "/registered-address", "/about", "/faq"];
+const routes = ["/", "/services", "/registered-address", "/salary-calculator", "/about", "/faq"];
 
 const escape = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
