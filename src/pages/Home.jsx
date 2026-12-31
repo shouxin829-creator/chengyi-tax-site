@@ -17,7 +17,7 @@ import { usePageMeta } from "../hooks/usePageMeta";
 
 const stats = [
   { value: "25+", label: "年稅務實務經驗" },
-  { value: "6", label: "大核心服務" },
+  { value: String(services.length), label: "大核心服務" },
   { value: "跨專業", label: "律師・會計師・地政士協作" },
   { value: "中彰投苗", label: "中部地區在地服務" },
 ];

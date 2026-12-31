@@ -1,8 +1,18 @@
-import { useEffect } from "react";
 import { faqs } from "../config/site";
 import { PageHero } from "../components/Section";
 import { CtaBanner } from "./Services";
 import { usePageMeta } from "../hooks/usePageMeta";
+
+// FAQ 結構化資料，讓搜尋引擎看得懂問答內容
+const faqJsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+}).replace(/</g, "\\u003c");
 
 export default function Faq() {
   usePageMeta({
@@ -11,25 +21,9 @@ export default function Faq() {
       "設公司還是行號？小規模營業人要記帳嗎？收到國稅局函查怎麼辦？台中西屯誠誼稅務記帳士事務所整理記帳報稅常見問題。",
   });
 
-  // FAQ 結構化資料，讓 Google 搜尋結果有機會直接顯示問答
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    });
-    document.head.appendChild(script);
-    return () => script.remove();
-  }, []);
-
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       <PageHero
         eyebrow="FAQ"
         title="常見問題"

@@ -53,7 +53,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-7 flex flex-col gap-3 border-t sm:mt-10 border-white/10 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.brand}</p>
+          <p>© 2026 {site.brand}</p>
           <nav className="flex flex-wrap gap-4">
             {navigation.map((n) => (
               <Link key={n.to} to={n.to} className="hover:text-white">

@@ -1,6 +1,3 @@
 {
-  "rewrites": [
-    { "source": "/xmas", "destination": "/xmas.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+  "cleanUrls": true
 }

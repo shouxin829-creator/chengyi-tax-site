@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import Services from "./pages/Services";
 import RegisteredAddress from "./pages/RegisteredAddress";
 import About from "./pages/About";
+import NotFound from "./pages/NotFound";
 import Faq from "./pages/Faq";
 
 export default function App() {
@@ -15,7 +16,7 @@ export default function App() {
         <Route path="/registered-address" element={<RegisteredAddress />} />
         <Route path="/about" element={<About />} />
         <Route path="/faq" element={<Faq />} />
-        <Route path="*" element={<Home />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );
