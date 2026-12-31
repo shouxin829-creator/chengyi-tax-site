@@ -25,6 +25,8 @@ const base = [
 ];
 
 export const laborGrades = base.filter((g) => g <= 45800);
+// 就業保險自 116 年起與勞保分開，上限 50,600（勞保局 116 年保險費分擔金額表備註一）
+export const employmentGrades = base.filter((g) => g <= 50600);
 export const occupationalGrades = base.filter((g) => g <= 72800);
 export const pensionGrades = base;
 export const healthGrades = [
@@ -36,6 +38,8 @@ export const incomeTax = {
   exemption: 101000, // 免稅額（每人）
   standardDeduction: 272000, // 扣繳稅額表一律用有配偶的標準扣除額
   salaryDeduction: 227000, // 薪資所得特別扣除額
+  bonusThreshold: 90501, // 非每月給付的獎金，單次達此金額才扣 5%
+  bonusPercent: 5,
   withholdingFloor: 2000, // 每月應扣稅額不超過 2,000 元免扣
   brackets: [
     [610000, 5],

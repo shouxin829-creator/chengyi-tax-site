@@ -2,7 +2,7 @@ import { useState } from "react";
 import { MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { site } from "../config/site";
-import { minimumWage, rateYear } from "../config/salaryRates";
+import { minimumWage, rates, rateYear } from "../config/salaryRates";
 import { calculateSalary } from "../lib/salary";
 import { SectionHeading } from "../components/Section";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     q: "請一位員工，公司實際要花多少？",
-    a: "除了月薪，公司還要負擔勞保、健保、至少 6% 的勞退、職災保險和工資墊償基金。上面輸入月薪，就能看到每月總成本。年終獎金、加班費和特休未休工資要另外估算。",
+    a: "除了月薪，公司還要負擔勞保、健保、至少 6% 的勞退、職災保險和工資墊償基金。上面輸入月薪，就能看到每月總成本。加班費和當月獎金可以在選填欄位加入，年終獎金和特休未休工資要另外估算。",
   },
   {
     q: "勞退 6% 可以從員工薪水裡扣嗎？",
@@ -34,6 +34,14 @@ const faqs = [
     a: "不行。投保薪資要依員工實際的月薪資總額申報，經常性的津貼、獎金和加班費也要算進去。以多報少會被罰鍰，還可能要賠償員工的損失。",
   },
 ];
+
+const emptyExtra = {
+  overtime: "",
+  bonus: "",
+  personalLeave: "",
+  sickLeave: "",
+  occupationalRate: String(rates.occupational / 1000),
+};
 
 function Choices({ legend, hint, options, value, onChange }) {
   return (
@@ -56,6 +64,37 @@ function Choices({ legend, hint, options, value, onChange }) {
         ))}
       </div>
     </fieldset>
+  );
+}
+
+function NumberField({ id, label, hint, unit, value, onChange, decimal = false }) {
+  const clean = (v) =>
+    decimal ? v.replace(/[^\d.]/g, "").replace(/(\..*)\./g, "$1").slice(0, 5) : v.replace(/\D/g, "").slice(0, 7);
+  return (
+    <div className="min-w-0">
+      <label htmlFor={id} className="font-semibold">
+        {label}
+      </label>
+      <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-ink/20 bg-white px-3 focus-within:border-ink focus-within:ring-2 focus-within:ring-ink/15">
+        <input
+          id={id}
+          type="text"
+          inputMode={decimal ? "decimal" : "numeric"}
+          autoComplete="off"
+          placeholder="0"
+          value={!decimal && value ? money(Number(value)) : value}
+          onChange={(e) => onChange(clean(e.target.value))}
+          aria-describedby={hint ? `${id}-hint` : undefined}
+          className="w-full min-w-0 bg-transparent py-2.5 text-lg font-semibold tabular-nums outline-none placeholder:text-ink-soft/70"
+        />
+        <span className="shrink-0 text-ink-soft">{unit}</span>
+      </div>
+      {hint && (
+        <p id={`${id}-hint`} className="mt-1 text-[15px] leading-6 text-ink-soft">
+          {hint}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -86,6 +125,8 @@ export default function SalaryCalculator() {
   const [healthDependents, setHealthDependents] = useState(0);
   const [pensionPercent, setPensionPercent] = useState(0);
   const [taxDependents, setTaxDependents] = useState(0);
+  const [extra, setExtra] = useState(emptyExtra);
+  const setField = (key) => (value) => setExtra((prev) => ({ ...prev, [key]: value }));
 
   const salary = Number(text) || 0;
   const error =
@@ -94,7 +135,26 @@ export default function SalaryCalculator() {
       : salary > MAX_SALARY
         ? `這裡可以試算到月薪 ${money(MAX_SALARY)} 元，更高的薪資歡迎用 LINE 問我們。`
         : "";
-  const result = error ? null : calculateSalary({ salary, healthDependents, pensionPercent, taxDependents });
+  const personalLeaveHours = Number(extra.personalLeave) || 0;
+  const sickLeaveHours = Number(extra.sickLeave) || 0;
+  const leaveError =
+    personalLeaveHours + sickLeaveHours > 240 ? "請假時數合計不能超過 240 小時（一個月以 30 天、每天 8 小時計）。" : "";
+  const occupationalPercent = Number(extra.occupationalRate) || 0;
+  const rateError = occupationalPercent > 2 ? "職災費率看起來太高，請確認繳款單上的百分比。" : "";
+  const result =
+    error || leaveError || rateError
+      ? null
+      : calculateSalary({
+          salary,
+          overtime: Number(extra.overtime) || 0,
+          bonus: Number(extra.bonus) || 0,
+          personalLeaveHours,
+          sickLeaveHours,
+          healthDependents,
+          pensionPercent,
+          taxDependents,
+          occupationalRate: Math.round(occupationalPercent * 1000),
+        });
 
   return (
     <>
@@ -109,7 +169,7 @@ export default function SalaryCalculator() {
         <div className="glass space-y-6 rounded-[28px] p-6 sm:p-8">
           <div>
             <label htmlFor="salary" className="font-semibold">
-              月薪（含經常性津貼、獎金）
+              月薪（本薪＋固定津貼）
             </label>
             <div className="mt-2 flex items-center gap-2 rounded-2xl border border-ink/20 bg-white px-4 focus-within:border-ink focus-within:ring-2 focus-within:ring-ink/15">
               <span className="text-lg text-ink-soft">NT$</span>
@@ -167,6 +227,56 @@ export default function SalaryCalculator() {
               onChange={setTaxDependents}
             />
           )}
+
+          <details className="group border-t border-ink/10 pt-5">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+              加班費、獎金、請假（選填）
+              <span className="text-2xl text-ink-soft transition group-open:rotate-45">+</span>
+            </summary>
+            <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-5">
+              <NumberField id="overtime" label="加班費" unit="元" value={extra.overtime} onChange={setField("overtime")} />
+              <NumberField id="bonus" label="當月獎金" unit="元" value={extra.bonus} onChange={setField("bonus")} />
+              <NumberField
+                id="personal-leave"
+                label="事假"
+                unit="小時"
+                hint="不給薪"
+                value={extra.personalLeave}
+                onChange={setField("personalLeave")}
+              />
+              <NumberField
+                id="sick-leave"
+                label="普通病假"
+                unit="小時"
+                hint="給半薪"
+                value={extra.sickLeave}
+                onChange={setField("sickLeave")}
+              />
+              <div className="col-span-2">
+                <NumberField
+                  id="occupational-rate"
+                  label="職災保險費率"
+                  unit="%"
+                  decimal
+                  hint="依行業不同，請看勞保局繳款單；不確定就用平均 0.21%"
+                  value={extra.occupationalRate}
+                  onChange={setField("occupationalRate")}
+                />
+              </div>
+            </div>
+            {(leaveError || rateError) && (
+              <p role="alert" className="mt-3 leading-7 text-[#a33a2a]">
+                {leaveError || rateError}
+              </p>
+            )}
+            <button
+              type="button"
+              onClick={() => setExtra(emptyExtra)}
+              className="mt-4 min-h-11 font-semibold text-ink underline underline-offset-4"
+            >
+              清除選填內容
+            </button>
+          </details>
         </div>
 
         {/* 手機把結果放最上面，改數字時馬上看得到 */}
@@ -177,14 +287,33 @@ export default function SalaryCalculator() {
               <p className="mt-1 text-[26px] font-bold tabular-nums tracking-tight sm:text-[40px]">
                 {result ? money(result.net) : "—"}
               </p>
+              {result && <p className="mt-1 text-[15px] tabular-nums text-white/80">應發 {money(result.paid)}</p>}
             </div>
             <div className="min-w-0 border-l border-white/20 pl-4 sm:pl-8">
               <p className="text-white/80">公司每月總成本</p>
               <p className="mt-1 text-[26px] font-bold tabular-nums tracking-tight sm:text-[40px]">
                 {result ? money(result.cost) : "—"}
               </p>
+              {result && <p className="mt-1 text-[15px] tabular-nums text-white/80">一年約 {money((salary + result.employer.total) * 12)}</p>}
             </div>
           </div>
+
+          {result && result.paid !== salary && (
+            <div className="glass rounded-[28px] p-6">
+              <h2 className="text-xl font-bold">當月應發薪資</h2>
+              <Rows
+                rows={[
+                  ["月薪", salary],
+                  ["加班費", Number(extra.overtime) || 0],
+                  ["當月獎金", Number(extra.bonus) || 0],
+                  ["事假扣薪", -result.personalLeave],
+                  ["病假扣薪", -result.sickLeave],
+                ].filter(([, value]) => value)}
+                total={result.paid}
+                totalLabel="應發合計"
+              />
+            </div>
+          )}
 
           {result && (
             <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
@@ -208,7 +337,7 @@ export default function SalaryCalculator() {
                     ["勞保費（含就保）", result.employer.labor],
                     ["健保費", result.employer.health],
                     ["勞退 6%", result.employer.pension],
-                    ["職災保險（估）", result.employer.occupational],
+                    ["職災保險", result.employer.occupational],
                     ["工資墊償基金", result.employer.wageFund],
                   ]}
                   total={result.employer.total}
@@ -217,8 +346,27 @@ export default function SalaryCalculator() {
               </div>
             </div>
           )}
+          {result && (
+            <div className="glass rounded-[28px] p-6">
+              <h2 className="text-xl font-bold">投保級距</h2>
+              <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-5 sm:gap-x-4">
+                {[
+                  ["勞保", result.grades.labor],
+                  ["就業保險", result.grades.employment],
+                  ["健保", result.grades.health],
+                  ["勞退", result.grades.pension],
+                  ["職災保險", result.grades.occupational],
+                ].map(([label, value]) => (
+                  <div key={label}>
+                    <dt className="text-[15px] text-ink-soft">{label}</dt>
+                    <dd className="font-semibold tabular-nums">{money(value)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
           <p className="px-1 text-[15px] leading-7 text-ink-soft">
-            單位：新臺幣元，以全職受僱員工、整月在職計算。職災保險費率依行業不同，這裡以平均 0.21% 估算。結果供參考，實際金額以勞保局、健保署繳款單和國稅局規定為準。
+            單位：新臺幣元，以全職受僱員工、整月在保計算。投保級距只看月薪；加班費或獎金若常態發放，也要計入投保薪資。加班費以法定免稅時數內計算，未含二代健保補充保費；一年成本以固定月薪乘以 12 個月計算，不含獎金、加班費和請假。結果供參考，實際金額以勞保局、健保署繳款單和國稅局規定為準。
           </p>
         </div>
       </section>
